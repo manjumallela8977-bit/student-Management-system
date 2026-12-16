@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <!-- Add Student -->
+    <h2>Add Student</h2>
+
+    <form action="/add" method="POST">
+
+        <input type="text" name="name"
+        placeholder="Enter Student Name" required>
+
+        <br><br>
+
+        <input type="text" name="roll_no"
+        placeholder="Enter Roll Number" required>
+
+        <br><br>
+
+        <input type="text" name="branch"
+        placeholder="Enter Branch" required>
+
+        <br><br>
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <hr>
+
+    <!-- Search Student -->
+    <h2>Search Student</h2>
+
+    <form action="/" method="GET">
+
+        <input type="text" name="search"
+        placeholder="Enter Name or Roll Number"
+        value="{{ search }}">
+
+        <br><br>
+
+        <button type="submit">Search</button>
+
+        <a href="/">Show All</a>
+
+    </form>
+
+    <hr>
+
+    <!-- Student Details -->
+    <h2>Student Details</h2>
+
+    {% for student in students %}
+
+        <p>Name: {{ student.name }}</p>
+
+        <p>Roll Number: {{ student.roll_no }}</p>
+
+        <p>Branch: {{ student.branch }}</p>
+
+        <!-- Edit Button -->
+        <a href="/edit/{{ student.id }}">
+            <button type="button">Edit</button>
+        </a>
+
+        <!-- Delete Button -->
+        <a href="/delete/{{ student.id }}"
+        onclick="return confirm('Are you sure?')">
+            <button type="button">Delete</button>
+        </a>
+
+        <hr>
+
+    {% else %}
+
+        <p>No students found.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
